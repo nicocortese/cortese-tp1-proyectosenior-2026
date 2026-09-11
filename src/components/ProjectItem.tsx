@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface Props {
   project: {
@@ -12,13 +13,11 @@ interface Props {
     link?: string;
   };
   index: number;
-  setCursorVariant: (variant: string) => void;
 }
 
 export default function ProjectItem({
   project,
   index,
-  setCursorVariant,
 }: Props) {
   const ref = useRef<HTMLDivElement | null>(null);
   const textRef = useRef(null);
@@ -29,10 +28,9 @@ export default function ProjectItem({
   });
 
   const textYParallax = useTransform(scrollYProgress, [0, 1], ["40%", "-40%"]);
-  const imageScrollScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
 
   const isOddVisual = index % 2 === 0;
-  const isLightBackground = false; //
+  const isLightBackground = false; 
   const accentColor = isLightBackground ? "#1A2A44" : "#B0E0E6";
 
   return (
@@ -54,7 +52,7 @@ export default function ProjectItem({
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 w-full items-center relative z-10">
-        {/* TEXTO PARALLAX Y FADE-IN REPETIBLE */}
+        {/* TEXTO PARALLAX */}
         <motion.div
           ref={textRef}
           style={{ y: textYParallax }}
@@ -93,32 +91,20 @@ export default function ProjectItem({
             {project.description}
           </p>
 
-          <motion.a
-            href={project.link || "https://www.behance.net/nicolascortese2"}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{
-              scale: 1.05,
-              borderColor: accentColor,
-              color: accentColor,
-            }}
-            whileTap={{ scale: 0.95 }}
-            className="group w-max flex items-center gap-3 mt-4 px-8 py-5 border border-[#F6F6F6]/30 rounded-full text-xs font-bold uppercase tracking-[0.2em] transition-colors duration-300"
+          <Link
+            to={project.link || "#"}
+            className="group w-max flex items-center gap-3 mt-4 px-8 py-5 border border-[#F6F6F6]/30 rounded-full text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:scale-105 hover:text-[#B0E0E6] hover:border-[#B0E0E6]"
           >
-            Ver proyecto
+            Ver trabajos
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
             />
-          </motion.a>
+          </Link>
         </motion.div>
 
-        <motion.a
-          href={project.link || "https://www.behance.net/nicolascortese2"}
-          target="_blank"
-          rel="noopener noreferrer"
-          onMouseEnter={() => setCursorVariant("project")}
-          onMouseLeave={() => setCursorVariant("default")}
+        {/* IMAGEN Y ENLACE INTERNO */}
+        <motion.div
           className={`lg:col-span-7 relative group w-full overflow-hidden block ${
             isOddVisual ? "lg:order-2" : "lg:order-1"
           }`}
@@ -126,17 +112,24 @@ export default function ProjectItem({
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           style={{ willChange: "transform" }}
         >
-          <div className="w-full aspect-[16/10] relative overflow-hidden bg-transparent rounded-sm">
-            <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-[#0E0E10]/80 to-transparent z-10 pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+          <Link to={project.link || "#"} className="block w-full h-full relative">
+            <div className="w-full aspect-[16/10] relative overflow-hidden bg-transparent rounded-sm">
+              
+              {/* Gradiente oscuro superior */}
+              <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-[#0E0E10]/80 to-transparent z-10 pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              
+              {/* Contenedor de la Imagen */}
+              <div className="w-full h-full bg-[#1A2A44]/20 overflow-hidden relative">
+                <img 
+                  src={project.image} 
+                  alt={project.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                />
+              </div>
 
-            <motion.img
-              style={{ scale: imageScrollScale }}
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover origin-center transform-gpu will-change-transform z-0"
-            />
-          </div>
-        </motion.a>
+            </div>
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
