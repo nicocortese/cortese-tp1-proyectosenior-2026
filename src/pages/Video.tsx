@@ -12,18 +12,18 @@ import {
   VolumeX,
 } from "lucide-react";
 
-//reels
-import guerradelemu from "../assets/reelguerradelemu.mp4";
-import gatostubbs from "../assets/reelgatostubbs.mp4";
-import chacadeco from "../assets/reelchacadeco.mp4";
-import reel from "../assets/Reel.mp4";
-import comida from "../assets/reelcomida.mp4";
-
-//otros
-import videoclip from "../assets/Videoclipmejorado.mp4"
-import publicidad from "../assets/publicidad.mp4";
+// Posters e imágenes de portada (livianos)
 import postervideoclip from "../assets/postervideoclip.png";
 import posterpublicidad from "../assets/posterpublicidad.png";
+
+// Rutas de video resueltas de forma dinámica/estática segura
+const guerradelemu = new URL("../assets/reelguerradelemu.mp4", import.meta.url).href;
+const gatostubbs = new URL("../assets/reelgatostubbs.mp4", import.meta.url).href;
+const chacadeco = new URL("../assets/reelchacadeco.mp4", import.meta.url).href;
+const reel = new URL("../assets/reel.mp4", import.meta.url).href;
+const comida = new URL("../assets/reelcomida.mp4", import.meta.url).href;
+const videoclip = new URL("../assets/videoclipmejorado.mp4", import.meta.url).href;
+const publicidad = new URL("../assets/publicidad.mp4", import.meta.url).href;
 
 interface ReelItem {
   id: string;
@@ -53,6 +53,7 @@ const ReelCard = ({ reel }: { reel: ReelItem }) => {
     videoRef.current.muted = !videoRef.current.muted;
     setIsMuted(videoRef.current.muted);
   };
+
   return (
     <div
       onClick={togglePlay}
@@ -80,9 +81,7 @@ const ReelCard = ({ reel }: { reel: ReelItem }) => {
         className="w-full h-full object-cover"
       />
 
-      {/* Overlay individual para cada tarjeta (sin el sombreado negro invasivo) */}
       <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-4 pointer-events-none">
-        {/* Botón de mute arriba a la derecha */}
         <div className="flex justify-end">
           <button
             onClick={toggleMute}
@@ -93,7 +92,6 @@ const ReelCard = ({ reel }: { reel: ReelItem }) => {
           </button>
         </div>
 
-        {/* Info y botón de play abajo */}
         <div className="flex justify-end w-full">
           <div className="p-2.5 rounded-full bg-[#B0E0E6] text-[#0E0E10] shadow-md transition-transform duration-200 group-hover:scale-105">
             {isPlaying ? (
@@ -109,26 +107,11 @@ const ReelCard = ({ reel }: { reel: ReelItem }) => {
 };
 
 const REELS_DATA: ReelItem[] = [
-  {
-    id: "reel-1",
-    videoSrc: guerradelemu,
-  },
-  {
-    id: "reel-2",
-    videoSrc: gatostubbs,
-  },
-  {
-    id: "reel-3",
-    videoSrc: chacadeco,
-  },
-  {
-    id: "reel-4",
-    videoSrc: reel,
-  },
-  {
-    id: "reel-5",
-    videoSrc: comida,
-  },
+  { id: "reel-1", videoSrc: guerradelemu },
+  { id: "reel-2", videoSrc: gatostubbs },
+  { id: "reel-3", videoSrc: chacadeco },
+  { id: "reel-4", videoSrc: reel },
+  { id: "reel-5", videoSrc: comida },
 ];
 
 interface MainVideoProject {
@@ -200,14 +183,12 @@ export default function Video() {
       const maxScroll = container.scrollWidth - container.clientWidth;
 
       if (direction === "right") {
-        // Si ya llegó al final (o a menos de 20px del borde), vuelve al inicio
         if (container.scrollLeft >= maxScroll - 20) {
           container.scrollTo({ left: 0, behavior: "smooth" });
         } else {
           container.scrollBy({ left: scrollAmount, behavior: "smooth" });
         }
       } else {
-        // Si toca la flecha izquierda estando en el primero, salta al último
         if (container.scrollLeft <= 20) {
           container.scrollTo({ left: maxScroll, behavior: "smooth" });
         } else {
@@ -245,16 +226,13 @@ export default function Video() {
       </div>
 
       <div className="px-6 md:px-12 lg:px-24 flex flex-col gap-20 md:gap-32">
-        {/* ========================================================================= */}
-        {/* BLOQUE SUPERIOR: REELS & FORMATOS CORTOS (VERTICAL 9:16)                  */}
-        {/* ========================================================================= */}
+        {/* BLOQUE REELS */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           className="w-full bg-[#141418] border border-[#F6F6F6]/10 rounded-3xl p-6 md:p-10 lg:p-12 flex flex-col gap-8 shadow-2xl"
         >
-          {/* Encabezado del bloque Reels */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#B0E0E6] block mb-2">
@@ -271,9 +249,7 @@ export default function Video() {
             </p>
           </div>
 
-          {/* Carrusel horizontal de Reels */}
           <div className="relative w-full group pt-4">
-            {/* Flecha Izquierda */}
             <button
               onClick={() => scrollReels("left")}
               aria-label="Ver anteriores"
@@ -282,7 +258,6 @@ export default function Video() {
               <ChevronLeft size={22} />
             </button>
 
-            {/* Flecha Derecha */}
             <button
               onClick={() => scrollReels("right")}
               aria-label="Ver siguientes"
@@ -295,13 +270,12 @@ export default function Video() {
               id="reels-scroll-container"
               className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory hide-scrollbar scroll-smooth"
             >
-              {REELS_DATA.map((reel) => (
-                <ReelCard key={reel.id} reel={reel} />
+              {REELS_DATA.map((reelItem) => (
+                <ReelCard key={reelItem.id} reel={reelItem} />
               ))}
             </div>
           </div>
 
-          {/* Stack tags de Reels */}
           <div className="flex flex-wrap gap-2 pt-2 border-t border-[#F6F6F6]/10">
             {[
               "Premiere Pro",
@@ -320,9 +294,7 @@ export default function Video() {
           </div>
         </motion.div>
 
-        {/* ========================================================================= */}
-        {/* BLOQUE INFERIOR: VIDEOCLIP Y SPOT PUBLICITARIO (HORIZONTALES 16:9)        */}
-        {/* ========================================================================= */}
+        {/* BLOQUE VIDEOS PRINCIPALES */}
         {MAIN_VIDEO_PROJECTS.map((project) => (
           <motion.div
             key={project.id}
@@ -331,7 +303,6 @@ export default function Video() {
             viewport={{ once: true, margin: "-10%" }}
             className="w-full bg-[#141418] border border-[#F6F6F6]/10 rounded-3xl p-6 md:p-10 lg:p-12 flex flex-col gap-10 shadow-2xl"
           >
-            {/* 1. TÍTULO */}
             <div>
               <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#B0E0E6] block mb-2">
                 Formato horizontal
@@ -341,7 +312,6 @@ export default function Video() {
               </h3>
             </div>
 
-            {/* 2. BANNER DE PORTADA (ARRIBA) */}
             {project.poster && (
               <div className="w-full aspect-[16/9] bg-[#0E0E10] rounded-2xl overflow-hidden border border-[#F6F6F6]/10 relative group">
                 <img
@@ -352,7 +322,6 @@ export default function Video() {
               </div>
             )}
 
-            {/* 3. GRILLA CENTRAL (DESCRIPCIÓN + FICHA TÉCNICA) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-2">
               <div className="lg:col-span-7 flex flex-col gap-4">
                 <p className="text-[#F6F6F6]/75 text-base md:text-lg font-light leading-relaxed text-justify">
@@ -363,9 +332,7 @@ export default function Video() {
               <div className="lg:col-span-5 flex flex-col gap-6 bg-[#0E0E10]/60 p-6 md:p-8 rounded-2xl border border-[#F6F6F6]/10">
                 <div className="divide-y divide-[#F6F6F6]/10 text-sm">
                   <div className="flex justify-between items-center py-2.5">
-                    <span className="text-[#F6F6F6]/50 font-medium">
-                      Cliente
-                    </span>
+                    <span className="text-[#F6F6F6]/50 font-medium">Cliente</span>
                     <span className="font-mono text-[#F6F6F6] text-right">
                       {project.client}
                     </span>
@@ -377,9 +344,7 @@ export default function Video() {
                     </span>
                   </div>
                   <div className="flex justify-between items-center py-2.5">
-                    <span className="text-[#F6F6F6]/50 font-medium">
-                      Soporte
-                    </span>
+                    <span className="text-[#F6F6F6]/50 font-medium">Soporte</span>
                     <span className="font-mono text-[#B0E0E6] text-xs text-right">
                       {project.category}
                     </span>
@@ -399,7 +364,6 @@ export default function Video() {
               </div>
             </div>
 
-            {/* 4. REPRODUCTOR DE VIDEO A ANCHO COMPLETO */}
             <div className="w-full aspect-[16/9] bg-[#0E0E10] rounded-2xl overflow-hidden border border-[#F6F6F6]/10 relative shadow-2xl">
               <video
                 src={project.videoSrc}
@@ -413,7 +377,7 @@ export default function Video() {
         ))}
       </div>
 
-      {/* FOOTER NAVEGACIÓN */}
+      {/* FOOTER */}
       <footer className="mt-32 px-6 md:px-12 lg:px-24 py-16 border-t border-[#F6F6F6]/10 bg-[#0E0E10]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div>
@@ -448,7 +412,7 @@ export default function Video() {
         </div>
       </footer>
 
-      {/* BOTÓN VOLVER ARRIBA */}
+      {/* SCROLL TOP */}
       <AnimatePresence>
         {showScrollTop && (
           <motion.button
