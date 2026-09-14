@@ -16,15 +16,6 @@ import {
 import postervideoclip from "../assets/postervideoclip.png";
 import posterpublicidad from "../assets/posterpublicidad.png";
 
-// Rutas de video resueltas de forma dinámica/estática segura
-const guerradelemu = new URL("../assets/reelguerradelemu.mp4", import.meta.url).href;
-const gatostubbs = new URL("../assets/reelgatostubbs.mp4", import.meta.url).href;
-const chacadeco = new URL("../assets/reelchacadeco.mp4", import.meta.url).href;
-const reel = new URL("../assets/reel.mp4", import.meta.url).href;
-const comida = new URL("../assets/reelcomida.mp4", import.meta.url).href;
-const videoclip = new URL("../assets/videoclipmejorado.mp4", import.meta.url).href;
-const publicidad = new URL("../assets/publicidad.mp4", import.meta.url).href;
-
 interface ReelItem {
   id: string;
   videoSrc: string;
@@ -107,11 +98,11 @@ const ReelCard = ({ reel }: { reel: ReelItem }) => {
 };
 
 const REELS_DATA: ReelItem[] = [
-  { id: "reel-1", videoSrc: guerradelemu },
-  { id: "reel-2", videoSrc: gatostubbs },
-  { id: "reel-3", videoSrc: chacadeco },
-  { id: "reel-4", videoSrc: reel },
-  { id: "reel-5", videoSrc: comida },
+  { id: "reel-1", videoSrc: "/videos/reelguerradelemu.mp4" },
+  { id: "reel-2", videoSrc: "/videos/reelgatostubbs.mp4" },
+  { id: "reel-3", videoSrc: "/videos/reelchacadeco.mp4" },
+  { id: "reel-4", videoSrc: "/videos/reel.mp4" },
+  { id: "reel-5", videoSrc: "/videos/reelcomida.mp4" },
 ];
 
 interface MainVideoProject {
@@ -143,7 +134,7 @@ const MAIN_VIDEO_PROJECTS: MainVideoProject[] = [
       "Montaje",
       "Narrativa visual",
     ],
-    videoSrc: videoclip,
+    videoSrc: "/videos/videoclipmejorado.mp4",
     poster: postervideoclip,
   },
   {
@@ -155,7 +146,7 @@ const MAIN_VIDEO_PROJECTS: MainVideoProject[] = [
     client: "Universidad Maimónides - Rappi x Red de Blibliotecas CABA",
     year: "2024",
     stack: ["Premiere Pro", "Composición", "Publicidad", "Ritmo Narrativo"],
-    videoSrc: publicidad,
+    videoSrc: "/videos/publicidad.mp4",
     poster: posterpublicidad,
   },
 ];
