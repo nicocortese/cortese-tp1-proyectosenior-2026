@@ -22,7 +22,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Videos pesados que superan los límites de GitHub
-src/assets/*.mp4
-*.mp4
